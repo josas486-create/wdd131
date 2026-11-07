@@ -1,0 +1,222 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #333333;
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* Header */
+
+header {
+    max-width: 1100px;
+    margin: 30px auto 0;
+    background-color: #164e78;
+    color: white;
+}
+
+#course-title {
+    display: block;
+    padding: 18px;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    background-color: #172b3a;
+}
+
+nav a {
+    flex: 1;
+    padding: 12px;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background-color: #f2c14e;
+    color: #172b3a;
+}
+
+/* Main */
+
+main {
+    max-width: 1100px;
+    margin: 20px auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 500;
+    margin: 20px 0;
+}
+
+/* Cards Layout */
+
+.card-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+}
+
+.card {
+    border: 1px solid #cccccc;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: white;
+    min-height: 450px;
+}
+
+.card h2 {
+    background-color: #164e78;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+/* About Me */
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 130px;
+    gap: 20px;
+    padding: 18px;
+    align-items: start;
+}
+
+.about-content p {
+    line-height: 1.9;
+    margin: 12px 0;
+}
+
+.profile-image {
+    width: 130px;
+    height: 170px;
+    object-fit: cover;
+}
+
+/* Location */
+
+.location-heading {
+    text-align: center;
+    margin: 0 70px 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #cccccc;
+}
+
+.location-content {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 20px;
+    padding: 0 18px;
+    align-items: center;
+}
+
+.location-content p {
+    line-height: 1.9;
+}
+
+figure {
+    margin: 0;
+    text-align: center;
+}
+
+figure img {
+    width: 125px;
+    height: auto;
+}
+
+figcaption {
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+/* Web Development Resources */
+
+.resources-card ul {
+    margin-top: 110px;
+    padding-left: 40px;
+    line-height: 1.9;
+}
+
+.resources-card a {
+    color: #174f8a;
+}
+
+.resources-card a:hover {
+    color: #c05a25;
+}
+
+/* Footer */
+
+footer {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: #164e78;
+    color: white;
+    text-align: center;
+}
+
+footer p {
+    margin: 5px;
+}
+
+.separator {
+    color: #f2c14e;
+}
+
+/* Mobile Screen */
+
+@media screen and (max-width: 700px) {
+
+    header {
+        margin: 0;
+    }
+
+    main {
+        padding: 0 10px;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    .card-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-image {
+        justify-self: center;
+    }
+
+    .location-content {
+        grid-template-columns: 1fr;
+    }
+
+    .resources-card ul {
+        margin-top: 20px;
+    }
+
+    footer {
+        margin: 20px 10px;
+    }
+}
