@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Nigeria, its culture, geography, people and weather.">
+    <meta name="author" content="Idahosa Osasere Justice">
+    <title>Nigeria | Discover the Giant of Africa</title>
+
+    <link rel="stylesheet" href="styles/place.css">
+    <script src="scripts/place.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Nigeria</h1>
+    </header>
+
+    <main>
+        <div class="hero">
+            <picture>
+                <source srcset="images/nigeria-small.webp" media="(max-width: 600px)">
+                <img src="images/nigeria-large.webp" alt="Beautiful landscape representing Nigeria">
+            </picture>
+        </div>
+
+        <div class="content">
+            <section class="data">
+                <h2>Data</h2>
+                <p><strong>Area:</strong> 923,768 km²</p>
+                <p><strong>Population:</strong> Over 230 million</p>
+                <p><strong>Capital:</strong> Abuja</p>
+                <p><strong>Languages:</strong> English and local languages</p>
+                <p><strong>Currency:</strong> Nigerian Naira (₦)</p>
+                <p><strong>Time Zone:</strong> UTC +1</p>
+                <p><strong>Calling Code:</strong> +234</p>
+                <p><strong>Continent:</strong> Africa</p>
+            </section>
+
+            <section class="weather">
+                <h2>Weather</h2>
+
+                <div class="weather-icon">
+                    <img src="images/weather.svg" alt="Partly cloudy weather">
+                </div>
+
+                <p><strong>Condition:</strong> Partly Cloudy</p>
+                <p><strong>Temperature:</strong> <span id="temperature">28</span> °C</p>
+                <p><strong>Wind Speed:</strong> <span id="wind-speed">12</span> km/h</p>
+                <p><strong>Wind Chill:</strong> <span id="windchill">N/A</span></p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="currentyear"></span> | Idahosa Osasere Justice | Nigeria</p>
+        <p>Last Modified: <span id="lastModified"></span></p>
+    </footer>
+</body>
+</html>
