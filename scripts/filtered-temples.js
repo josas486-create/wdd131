@@ -6,7 +6,20 @@ const temples = [
         area: 253015,
         imageUrl: "images/salt-lake-temple.webp"
     },
-
+    {
+        templeName: "Washington D.C.",
+        location: "Kensington, Maryland, United States",
+        dedicated: "1974, November, 19",
+        area: 156558,
+        imageUrl: "images/washington-temple.webp"
+    },
+    {
+        templeName: "Rome Italy",
+        location: "Rome, Italy",
+        dedicated: "2019, March, 10",
+        area: 41010,
+        imageUrl: "images/rome-temple.webp"
+    },
     {
         templeName: "Accra Ghana",
         location: "Accra, Ghana",
@@ -14,7 +27,41 @@ const temples = [
         area: 17500,
         imageUrl: "images/accra-temple.webp"
     },
-
+    {
+        templeName: "Aba Nigeria",
+        location: "Aba, Nigeria",
+        dedicated: "2005, August, 7",
+        area: 11500,
+        imageUrl: "images/aba-temple.webp"
+    },
+    {
+        templeName: "Johannesburg South Africa",
+        location: "Johannesburg, South Africa",
+        dedicated: "1985, August, 24",
+        area: 19184,
+        imageUrl: "images/johannesburg-temple.webp"
+    },
+    {
+        templeName: "London England",
+        location: "London, England",
+        dedicated: "1958, September, 7",
+        area: 46000,
+        imageUrl: "images/london-temple.webp"
+    },
+    {
+        templeName: "Tokyo Japan",
+        location: "Tokyo, Japan",
+        dedicated: "1980, October, 27",
+        area: 53997,
+        imageUrl: "images/tokyo-temple.webp"
+    },
+    {
+        templeName: "Laie Hawaii",
+        location: "Laie, Hawaii, United States",
+        dedicated: "1919, November, 27",
+        area: 42100,
+        imageUrl: "images/laie-temple.webp"
+    },
     {
         templeName: "Durban South Africa",
         location: "Durban, South Africa",
@@ -24,6 +71,7 @@ const temples = [
     }
 ];
 
+// Select HTML elements
 const gallery = document.querySelector("#temple-gallery");
 const heading = document.querySelector("main h1");
 const navLinks = document.querySelectorAll("nav a");
@@ -44,12 +92,6 @@ function displayTemples(templeList) {
         image.src = temple.imageUrl;
         image.alt = temple.templeName;
         image.loading = "lazy";
-
-        // Show an error if the image cannot load
-        image.onerror = function () {
-            console.log("Image could not be loaded: " + temple.imageUrl);
-            image.alt = "Image unavailable: " + temple.templeName;
-        };
 
         const caption = document.createElement("figcaption");
 
@@ -82,30 +124,36 @@ function filterTemples(filter) {
     let filteredTemples = temples;
 
     if (filter === "old") {
-        filteredTemples = temples.filter((temple) =>
-            new Date(temple.dedicated).getFullYear() < 1900
-        );
+        filteredTemples = temples.filter((temple) => {
+            const year = Number(temple.dedicated.match(/\d{4}/)[0]);
+            return year < 1900;
+        });
+
         heading.textContent = "Old Temples";
     }
 
     else if (filter === "new") {
-        filteredTemples = temples.filter((temple) =>
-            new Date(temple.dedicated).getFullYear() > 2000
-        );
+        filteredTemples = temples.filter((temple) => {
+            const year = Number(temple.dedicated.match(/\d{4}/)[0]);
+            return year > 2000;
+        });
+
         heading.textContent = "New Temples";
     }
 
     else if (filter === "large") {
-        filteredTemples = temples.filter((temple) =>
-            temple.area > 90000
-        );
+        filteredTemples = temples.filter((temple) => {
+            return temple.area > 90000;
+        });
+
         heading.textContent = "Large Temples";
     }
 
     else if (filter === "small") {
-        filteredTemples = temples.filter((temple) =>
-            temple.area < 10000
-        );
+        filteredTemples = temples.filter((temple) => {
+            return temple.area < 10000;
+        });
+
         heading.textContent = "Small Temples";
     }
 
@@ -116,12 +164,14 @@ function filterTemples(filter) {
     displayTemples(filteredTemples);
 }
 
-// Navigation
+// Navigation filter buttons
 navLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
         event.preventDefault();
 
-        filterTemples(link.dataset.filter);
+        const filter = link.dataset.filter;
+
+        filterTemples(filter);
     });
 });
 
@@ -141,9 +191,9 @@ menuButton.addEventListener("click", () => {
 document.querySelector("#currentyear").textContent =
     new Date().getFullYear();
 
-// Last modified
+// Last modified date
 document.querySelector("#lastModified").textContent =
     `Last Modified: ${document.lastModified}`;
 
-// Display all temples
+// Display all temples when page loads
 displayTemples(temples);
