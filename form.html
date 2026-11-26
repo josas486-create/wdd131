@@ -3,10 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Submit a product review and share your experience.">
+    <meta name="description" content="Product Review Form for WDD 131.">
     <meta name="author" content="Idahosa Osasere Justice">
-
     <title>Product Review Form | WDD 131</title>
 
     <link rel="stylesheet" href="styles/form.css">
@@ -14,14 +12,11 @@
 </head>
 
 <body>
-
     <header>
         <h1>Product Review</h1>
-        <p>Share your experience with a product.</p>
     </header>
 
     <main>
-
         <form method="get" action="review.html">
 
             <label for="productName">Product Name</label>
@@ -32,31 +27,21 @@
             <fieldset>
                 <legend>Overall Rating</legend>
 
-                <div class="rating">
-                    <div>
-                        <input type="radio" id="rating1" name="rating" value="1" required>
-                        <label for="rating1">☆</label>
-                    </div>
+                <div class="rating-options">
+                    <label for="rating1">☆</label>
+                    <input type="radio" id="rating1" name="rating" value="1" required="required">
 
-                    <div>
-                        <input type="radio" id="rating2" name="rating" value="2">
-                        <label for="rating2">☆☆</label>
-                    </div>
+                    <label for="rating2">☆☆</label>
+                    <input type="radio" id="rating2" name="rating" value="2" required="required">
 
-                    <div>
-                        <input type="radio" id="rating3" name="rating" value="3">
-                        <label for="rating3">☆☆☆</label>
-                    </div>
+                    <label for="rating3">☆☆☆</label>
+                    <input type="radio" id="rating3" name="rating" value="3" required="required">
 
-                    <div>
-                        <input type="radio" id="rating4" name="rating" value="4">
-                        <label for="rating4">☆☆☆☆</label>
-                    </div>
+                    <label for="rating4">☆☆☆☆</label>
+                    <input type="radio" id="rating4" name="rating" value="4" required="required">
 
-                    <div>
-                        <input type="radio" id="rating5" name="rating" value="5">
-                        <label for="rating5">☆☆☆☆☆</label>
-                    </div>
+                    <label for="rating5">☆☆☆☆☆</label>
+                    <input type="radio" id="rating5" name="rating" value="5" required="required">
                 </div>
             </fieldset>
 
@@ -64,47 +49,43 @@
             <input type="date" id="installDate" name="installDate" required>
 
             <fieldset>
-    <legend>Overall Rating</legend>
+                <legend>Which features did you find useful? (Check all that apply)</legend>
 
-    <label for="rating1">☆</label>
-    <input type="radio" id="rating1" name="rating" value="1" required>
+                <label for="durability">
+                    <input type="checkbox" id="durability" name="features" value="Durability">
+                    Durability
+                </label>
 
-    <label for="rating2">☆☆</label>
-    <input type="radio" id="rating2" name="rating" value="2" required>
+                <label for="ease">
+                    <input type="checkbox" id="ease" name="features" value="Ease of Use">
+                    Ease of Use
+                </label>
 
-    <label for="rating3">☆☆☆</label>
-    <input type="radio" id="rating3" name="rating" value="3" required>
+                <label for="performance">
+                    <input type="checkbox" id="performance" name="features" value="Performance">
+                    Performance
+                </label>
 
-    <label for="rating4">☆☆☆☆</label>
-    <input type="radio" id="rating4" name="rating" value="4" required>
+                <label for="design">
+                    <input type="checkbox" id="design" name="features" value="Design">
+                    Design
+                </label>
+            </fieldset>
 
-    <label for="rating5">☆☆☆☆☆</label>
-    <input type="radio" id="rating5" name="rating" value="5" required>
-</fieldset>
+            <label for="writtenReview">Written Review (Optional)</label>
+            <textarea id="writtenReview" name="writtenReview"></textarea>
 
-            <label for="writtenReview">Written Review <span>(Optional)</span></label>
-            <textarea id="writtenReview" name="writtenReview" rows="5"
-                placeholder="Write your review here..."></textarea>
-
-            <label for="userName">Your Name <span>(Optional)</span></label>
+            <label for="userName">Your Name (Optional)</label>
             <input type="text" id="userName" name="userName">
 
             <input type="submit" value="Submit Review">
 
         </form>
-
     </main>
 
     <footer>
-        <p>
-            &copy; <span id="currentyear"></span>
-            Idahosa Osasere Justice
-            <span class="separator">•</span>
-            Edo State, Nigeria
-        </p>
-
+        <p>&copy; <span id="currentyear"></span> Idahosa Osasere Justice | Edo State, Nigeria</p>
         <p id="lastModified"></p>
     </footer>
-
 </body>
 </html>
