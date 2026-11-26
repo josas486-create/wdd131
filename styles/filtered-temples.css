@@ -5,8 +5,7 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+    font-family: 'Roboto', sans-serif;
     color: #333;
 }
 
@@ -14,70 +13,79 @@ header {
     background-color: rgb(30, 58, 109);
     color: white;
     padding: 20px;
-    text-align: center;
-}
-
-header h1 {
-    margin-bottom: 15px;
-}
-
-nav ul {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 30px;
-    list-style: none;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    font-size: 1.5rem;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 nav a:hover {
     color: #f4a261;
+    text-decoration: underline;
+}
+
+#menu {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
 }
 
 main {
     max-width: 1200px;
     margin: 30px auto;
-    padding: 15px;
+    padding: 20px;
 }
 
-main h2 {
+h1 {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
 }
 
-.temples-container {
+.temple-gallery {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 25px;
 }
 
 figure {
-    background-color: white;
+    background-color: #f4f4f4;
     padding: 15px;
     text-align: center;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-figure h3 {
-    color: rgb(30, 58, 109);
-    margin-bottom: 10px;
-}
-
-figure p {
-    margin: 8px 0;
 }
 
 figure img {
     width: 100%;
-    height: 200px;
+    height: 220px;
     object-fit: cover;
-    margin-top: 10px;
+    border-radius: 5px;
+}
+
+figcaption {
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+figcaption h2 {
+    color: rgb(38, 70, 83);
+    margin-bottom: 10px;
 }
 
 footer {
@@ -85,19 +93,36 @@ footer {
     color: white;
     text-align: center;
     padding: 20px;
-    margin-top: 30px;
+    line-height: 1.8;
 }
 
-footer p {
-    margin: 8px;
+.separator {
+    color: #f4a261;
 }
 
-@media screen and (max-width: 600px) {
-    nav ul {
-        gap: 15px;
+@media screen and (max-width: 700px) {
+
+    header {
+        flex-wrap: wrap;
     }
 
-    .temples-container {
+    #menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        padding-top: 20px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .temple-gallery {
         grid-template-columns: 1fr;
     }
 }
