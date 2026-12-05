@@ -1,0 +1,430 @@
+/* General page settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    background-color: #F5F3E7;
+    color: #263238;
+    line-height: 1.7;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Poppins", sans-serif;
+}
+
+h1,
+h2 {
+    color: #2D6A4F;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+/* Accessibility */
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background-color: #263238;
+    color: white;
+    padding: 10px;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    left: 10px;
+    top: 10px;
+}
+
+
+/* Header and navigation */
+
+header {
+    background-color: #2D6A4F;
+    color: white;
+    padding: 15px 5%;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: white;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 5px;
+}
+
+nav a:hover,
+nav a.active {
+    color: #E9C46A;
+}
+
+.menu-button {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+
+/* Homepage hero section */
+
+.hero {
+    min-height: 450px;
+
+    background:
+        linear-gradient(rgba(38, 50, 56, 0.65), rgba(38, 50, 56, 0.65)),
+        url("../images/hero-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+
+    padding: 50px 8%;
+
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    color: white;
+    font-size: 2.7rem;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+}
+
+.hero-label {
+    color: #E9C46A;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+/* Buttons */
+
+.button {
+    display: inline-block;
+    background-color: #E9C46A;
+    color: #263238;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 700;
+    font-family: "Roboto", sans-serif;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.button:hover {
+    background-color: #d8ae4d;
+}
+
+
+/* Page banners */
+
+.page-banner {
+    background-color: #2D6A4F;
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.page-banner h1 {
+    color: white;
+    font-size: 2.3rem;
+}
+
+.page-banner p {
+    margin-top: 10px;
+}
+
+
+/* Main content sections */
+
+.section-container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+.section-container h2 {
+    margin-bottom: 20px;
+    border-bottom: 3px solid #E9C46A;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.section-heading {
+    display: block;
+    text-align: center;
+    width: fit-content;
+    margin: 0 auto 25px;
+}
+
+
+/* Information cards */
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.info-card {
+    background-color: #F5F3E7;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e2e0d5;
+}
+
+.info-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    color: #2D6A4F;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    margin-bottom: 15px;
+}
+
+.text-link {
+    color: #2D6A4F;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Environmental tip section */
+
+.daily-tip {
+    text-align: center;
+    background-color: #2D6A4F;
+    color: white;
+}
+
+.daily-tip h2 {
+    color: white;
+}
+
+.daily-tip p {
+    font-size: 1.1rem;
+}
+
+
+/* Forms and quizzes */
+
+.quiz-section form,
+.activity-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-section label {
+    display: block;
+    padding: 8px;
+}
+
+input[type="radio"] {
+    margin-right: 8px;
+}
+
+input[type="text"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b9b9b9;
+    border-radius: 5px;
+    font: inherit;
+    margin-bottom: 12px;
+}
+
+#quiz-result,
+#waste-result,
+#pledge-result {
+    margin-top: 15px;
+    font-weight: 700;
+    color: #2D6A4F;
+}
+
+
+/* Environmental lists */
+
+.tip-list {
+    padding-left: 25px;
+}
+
+.tip-list li {
+    margin-bottom: 12px;
+}
+
+
+/* Footer */
+
+footer {
+    background-color: #2D6A4F;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 40px;
+}
+
+footer a {
+    color: #E9C46A;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+
+
+/* Keyboard focus */
+
+a:focus,
+button:focus,
+input:focus,
+select:focus {
+    outline: 3px solid #E9C46A;
+    outline-offset: 3px;
+}
+
+
+/* Mobile layout */
+
+@media screen and (max-width: 700px) {
+
+    .header-content {
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+        padding-top: 15px;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    nav a {
+        display: block;
+        padding: 8px 0;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 40px 7%;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .page-banner h1 {
+        font-size: 1.8rem;
+    }
+
+    .section-container {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .info-card img {
+        height: 220px;
+    }
+
+}
+
+
+/* Tablet layout */
+
+@media screen and (min-width: 701px) and (max-width: 1000px) {
+
+    .card-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}

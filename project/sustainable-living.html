@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn practical sustainable living habits, including conserving water, saving energy and reducing plastic use.">
+    <meta name="author" content="Osasere Justice Idahosa">
+
+    <title>EcoLiving Nigeria | Sustainable Living</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/site.css">
+    <script src="scripts/site.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header>
+
+        <div class="header-content">
+
+            <a class="logo" href="index.html">🌱 EcoLiving Nigeria</a>
+
+            <button class="menu-button" id="menu-button"
+                aria-label="Open navigation menu" aria-expanded="false">
+                ☰
+            </button>
+
+            <nav id="main-nav">
+                <a href="index.html">Home</a>
+                <a href="sustainable-living.html" class="active">Sustainable Living</a>
+                <a href="waste-management.html">Waste Management</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- Page Introduction -->
+
+        <section class="page-banner">
+
+            <h1>Sustainable Living</h1>
+
+            <p>
+                Simple habits can help create a healthier environment.
+            </p>
+
+        </section>
+
+
+        <!-- Meaning of Sustainable Living -->
+
+        <section class="section-container">
+
+            <h2>What Is Sustainable Living?</h2>
+
+            <p>
+                Sustainable living means making choices that reduce harm to the
+                environment and help conserve natural resources. It involves
+                using resources responsibly so that they remain available for
+                future generations.
+            </p>
+
+            <p>
+                It does not always require major lifestyle changes. Everyday
+                decisions, such as switching off unused lights, avoiding
+                unnecessary plastic and reducing water waste, can contribute
+                to environmental protection.
+            </p>
+
+        </section>
+
+
+        <!-- Sustainable Living Practices -->
+
+        <section class="section-container">
+
+            <h2>Practical Ways to Live Sustainably</h2>
+
+            <div class="card-container">
+
+
+                <!-- Plastic Reduction -->
+
+                <article class="info-card">
+
+                    <img
+                        src="images/plastic-reduction.jpg"
+                        alt="Reusable shopping bags and containers used to reduce plastic waste"
+                        loading="lazy"
+                    >
+
+                    <div class="card-content">
+
+                        <h3>Reduce Plastic Use</h3>
+
+                        <p>
+                            Avoid unnecessary single-use plastics. Carry
+                            reusable shopping bags, water bottles and food
+                            containers whenever possible.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Energy Conservation -->
+
+                <article class="info-card">
+
+                    <img
+                        src="images/solar-energy.jpg"
+                        alt="Solar panels producing renewable energy"
+                        loading="lazy"
+                    >
+
+                    <div class="card-content">
+
+                        <h3>Conserve Energy</h3>
+
+                        <p>
+                            Switch off lights and electrical appliances when
+                            they are not in use. Make use of natural lighting
+                            during the day.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Water Conservation -->
+
+                <article class="info-card">
+
+                    <img
+                        src="images/clean-water.jpg"
+                        alt="Clean water flowing from a tap"
+                        loading="lazy"
+                    >
+
+                    <div class="card-content">
+
+                        <h3>Save Water</h3>
+
+                        <p>
+                            Turn off taps when they are not needed, repair
+                            leaking pipes and avoid wasting clean water.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Environmental Tips -->
+
+        <section class="section-container" id="daily-tips">
+
+            <h2>Everyday Environmental Tips</h2>
+
+            <ul class="tip-list" id="tip-list">
+
+                <li>
+                    Use reusable bags instead of disposable plastic bags.
+                </li>
+
+                <li>
+                    Switch off electrical appliances when not in use.
+                </li>
+
+                <li>
+                    Plant and care for trees where possible.
+                </li>
+
+                <li>
+                    Do not pour waste into gutters or drainage channels.
+                </li>
+
+                <li>
+                    Reuse containers instead of throwing them away immediately.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- Sustainable Living Pledge -->
+
+        <section class="section-container activity-section">
+
+            <h2>Make a Sustainable Living Pledge</h2>
+
+            <p>
+                Choose one environmental action you would like to practise.
+                Your choice will be saved in your browser.
+            </p>
+
+            <form id="pledge-form">
+
+                <label for="pledge-name">
+                    Your name (optional)
+                </label>
+
+                <input
+                    type="text"
+                    id="pledge-name"
+                    name="pledge-name"
+                    placeholder="Enter your name"
+                >
+
+                <label for="pledge-choice">
+                    I will make an effort to:
+                </label>
+
+                <select id="pledge-choice" name="pledge-choice" required>
+
+                    <option value="">Select an action</option>
+
+                    <option value="Reduce plastic use">
+                        Reduce plastic use
+                    </option>
+
+                    <option value="Save water">
+                        Save water
+                    </option>
+
+                    <option value="Conserve electricity">
+                        Conserve electricity
+                    </option>
+
+                    <option value="Dispose of waste properly">
+                        Dispose of waste properly
+                    </option>
+
+                    <option value="Reuse materials">
+                        Reuse materials
+                    </option>
+
+                </select>
+
+                <button type="submit" class="button">
+                    Save My Pledge
+                </button>
+
+            </form>
+
+            <p id="pledge-result" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            <a href="references.html">References</a> |
+            <a href="mailto:ecolivingnigeria@example.com">Contact</a>
+        </p>
+
+        <p>
+            &copy; <span id="current-year"></span>
+            EcoLiving Nigeria. Designed by Osasere Justice Idahosa.
+        </p>
+
+    </footer>
+
+</body>
+</html>

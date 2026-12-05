@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EcoLiving Nigeria promotes sustainable living, environmental awareness, recycling and responsible waste management in Nigerian communities.">
+    <meta name="author" content="Osasere Justice Idahosa">
+
+    <title>EcoLiving Nigeria | Home</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/site.css">
+    <script src="scripts/site.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header>
+        <div class="header-content">
+
+            <a class="logo" href="index.html">🌱 EcoLiving Nigeria</a>
+
+            <button class="menu-button" id="menu-button"
+                aria-label="Open navigation menu" aria-expanded="false">
+                ☰
+            </button>
+
+            <nav id="main-nav">
+                <a href="index.html" class="active">Home</a>
+                <a href="sustainable-living.html">Sustainable Living</a>
+                <a href="waste-management.html">Waste Management</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- Hero Section -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-label">A Greener Future Starts With Us</p>
+
+                <h1>Welcome to EcoLiving Nigeria</h1>
+
+                <p>
+                    Small changes in our everyday activities can make a big
+                    difference to the environment. Learn how to reduce waste,
+                    conserve natural resources and make your community cleaner.
+                </p>
+
+                <a href="sustainable-living.html" class="button">
+                    Explore More
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Introduction -->
+
+        <section class="section-container intro">
+
+            <h2>Why Sustainable Living Matters</h2>
+
+            <p>
+                Environmental challenges such as pollution, poor waste disposal
+                and the loss of natural resources affect many communities across
+                Nigeria. These problems can affect human health, wildlife and
+                the quality of our surroundings.
+            </p>
+
+            <p>
+                EcoLiving Nigeria provides simple information and practical
+                ideas that can help individuals and households make more
+                responsible environmental choices.
+            </p>
+
+        </section>
+
+
+        <!-- Main Website Topics -->
+
+        <section class="section-container">
+
+            <h2 class="section-heading">Explore Our Topics</h2>
+
+            <div class="card-container">
+
+                <article class="info-card">
+
+                    <img
+                        src="images/waste-management.jpg"
+                        alt="Household waste properly collected for disposal"
+                        loading="lazy"
+                    >
+
+                    <div class="card-content">
+
+                        <h3>Waste Management</h3>
+
+                        <p>
+                            Understand how to sort waste, dispose of rubbish
+                            properly and make recycling part of everyday life.
+                        </p>
+
+                        <a href="waste-management.html" class="text-link">
+                            Learn about waste management →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article class="info-card">
+
+                    <img
+                        src="images/green-living.jpg"
+                        alt="Green plants growing in a natural environment"
+                        loading="lazy"
+                    >
+
+                    <div class="card-content">
+
+                        <h3>Sustainable Living</h3>
+
+                        <p>
+                            Discover practical ways to save water, reduce
+                            plastic use and conserve energy at home.
+                        </p>
+
+                        <a href="sustainable-living.html" class="text-link">
+                            Explore sustainable living →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article class="info-card">
+
+                    <img
+                        src="images/environment.jpg"
+                        alt="Green natural landscape"
+                        loading="lazy"
+                    >
+
+                    <div class="card-content">
+
+                        <h3>Environmental Tips</h3>
+
+                        <p>
+                            Get simple ideas you can put into practice to
+                            protect the environment and encourage others.
+                        </p>
+
+                        <a href="sustainable-living.html#daily-tips" class="text-link">
+                            View environmental tips →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Interactive Environmental Tip -->
+
+        <section class="section-container daily-tip">
+
+            <h2>Today's Environmental Tip</h2>
+
+            <p id="daily-tip">
+                Carry a reusable bag when shopping to reduce the use of
+                single-use plastic bags.
+            </p>
+
+            <button type="button" class="button" id="new-tip-button">
+                Show Another Tip
+            </button>
+
+        </section>
+
+
+        <!-- Environmental Quiz -->
+
+        <section class="section-container quiz-section">
+
+            <h2>Test Your Environmental Knowledge</h2>
+
+            <p>
+                Which of these actions helps reduce plastic pollution?
+            </p>
+
+            <form id="quiz-form">
+
+                <label>
+                    <input type="radio" name="quiz-answer" value="A">
+                    Burning plastic waste
+                </label>
+
+                <label>
+                    <input type="radio" name="quiz-answer" value="B">
+                    Using reusable shopping bags
+                </label>
+
+                <label>
+                    <input type="radio" name="quiz-answer" value="C">
+                    Throwing plastic into drainage channels
+                </label>
+
+                <button type="submit" class="button">
+                    Submit Answer
+                </button>
+
+            </form>
+
+            <p id="quiz-result" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            <a href="references.html">References</a> |
+            <a href="mailto:ecolivingnigeria@example.com">Contact</a>
+        </p>
+
+        <p>
+            &copy; <span id="current-year"></span>
+            EcoLiving Nigeria. Designed by Osasere Justice Idahosa.
+        </p>
+
+    </footer>
+
+</body>
+</html>
