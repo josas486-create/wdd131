@@ -1,43 +1,30 @@
-// Mobile navigation
+// MOBILE NAVIGATION
 
-const menuButton = document.querySelector("#menu-button");
-const mainNav = document.querySelector("#main-nav");
+const menuButton = document.querySelector(".menu-button");
+const navigation = document.querySelector(".navigation");
 
-if (menuButton && mainNav) {
-
+if (menuButton && navigation) {
     menuButton.addEventListener("click", function () {
-
-        mainNav.classList.toggle("show");
-
-        const isOpen = mainNav.classList.contains("show");
-
-        menuButton.setAttribute("aria-expanded", isOpen);
-
+        navigation.classList.toggle("show");
     });
-
 }
 
 
-// Display the current year
+// CURRENT YEAR
 
 const yearElement = document.querySelector("#current-year");
 
 if (yearElement) {
-
-    const currentYear = new Date().getFullYear();
-
-    yearElement.textContent = currentYear;
-
+    yearElement.textContent = new Date().getFullYear();
 }
 
 
-// Environmental tips stored in an array of objects
+// DAILY ENVIRONMENTAL TIPS
 
 const environmentalTips = [
-
     {
         title: "Reduce Plastic",
-        message: "Carry a reusable bag when shopping to reduce the use of single-use plastic bags."
+        message: "Carry reusable bags when shopping instead of collecting new plastic bags."
     },
 
     {
@@ -46,44 +33,39 @@ const environmentalTips = [
     },
 
     {
-        title: "Conserve Energy",
-        message: "Switch off lights and electrical appliances when they are not needed."
-    },
-
-    {
         title: "Plant Trees",
-        message: "Planting and protecting trees can help improve the environment."
+        message: "Planting and protecting trees can help improve air quality and support biodiversity."
     },
 
     {
-        title: "Dispose of Waste Properly",
-        message: "Use appropriate waste collection points instead of dumping rubbish in gutters."
-    }
+        title: "Recycle",
+        message: "Separate recyclable materials such as paper, glass and suitable plastics from general waste."
+    },
 
+    {
+        title: "Keep Your Surroundings Clean",
+        message: "Dispose of waste properly and avoid dumping rubbish into drainage systems."
+    }
 ];
 
-
-// Display a random environmental tip
-
 const tipElement = document.querySelector("#daily-tip");
-
-const tipButton = document.querySelector("#new-tip-button");
-
+const tipButton = document.querySelector("#tip-button");
 
 function displayRandomTip() {
 
     if (tipElement) {
 
-        const randomNumber = Math.floor(Math.random() * environmentalTips.length);
+        const randomNumber = Math.floor(
+            Math.random() * environmentalTips.length
+        );
 
         const selectedTip = environmentalTips[randomNumber];
 
-        tipElement.textContent = selectedTip.message;
+        tipElement.textContent =
+            `${selectedTip.title}: ${selectedTip.message}`;
 
     }
-
 }
-
 
 if (tipButton) {
 
@@ -92,29 +74,62 @@ if (tipButton) {
 }
 
 
-// Display environmental tips using the map array method
+// ENVIRONMENTAL KNOWLEDGE QUIZ
 
-const tipList = document.querySelector("#tip-list");
+const quizForm = document.querySelector("#quiz-form");
+const quizResult = document.querySelector("#quiz-result");
 
-if (tipList) {
+function calculateQuizScore() {
 
-    const shortTips = environmentalTips.map(function (tip) {
+    const answers = [
+        "question1",
+        "question2",
+        "question3"
+    ];
 
-        return `<li>${tip.message}</li>`;
+    let score = 0;
+
+    answers.forEach(function (answer) {
+
+        const selectedAnswer = document.querySelector(
+            `input[name="${answer}"]:checked`
+        );
+
+        if (selectedAnswer && selectedAnswer.value === "correct") {
+            score++;
+        }
 
     });
 
-    tipList.innerHTML = shortTips.join("");
+    return score;
+}
+
+function saveQuizScore(score) {
+
+    localStorage.setItem("ecoQuizScore", score);
 
 }
 
+function displayQuizResult(score) {
 
-// Home page environmental quiz
+    if (score === 3) {
 
-const quizForm = document.querySelector("#quiz-form");
+        quizResult.textContent =
+            `Excellent! You scored ${score}/3. You understand sustainable living very well.`;
 
-const quizResult = document.querySelector("#quiz-result");
+    } else if (score === 2) {
 
+        quizResult.textContent =
+            `Good effort! You scored ${score}/3. Keep learning about environmental protection.`;
+
+    } else {
+
+        quizResult.textContent =
+            `You scored ${score}/3. Review the information and try again.`;
+
+    }
+
+}
 
 if (quizForm) {
 
@@ -122,119 +137,24 @@ if (quizForm) {
 
         event.preventDefault();
 
-        const selectedAnswer = document.querySelector(
-            'input[name="quiz-answer"]:checked'
-        );
+        const score = calculateQuizScore();
 
+        saveQuizScore(score);
 
-        if (!selectedAnswer) {
-
-            quizResult.textContent = "Please select an answer.";
-
-        } else if (selectedAnswer.value === "B") {
-
-            quizResult.textContent = "Correct! Reusable bags help reduce plastic pollution.";
-
-        } else {
-
-            quizResult.textContent = "Not quite. Try again. Think about ways to reduce single-use plastic.";
-
-        }
+        displayQuizResult(score);
 
     });
 
 }
 
 
-// Waste management quiz
+// DISPLAY PREVIOUS QUIZ SCORE
 
-const wasteQuiz = document.querySelector("#waste-quiz");
+if (quizResult && localStorage.getItem("ecoQuizScore") !== null) {
 
-const wasteResult = document.querySelector("#waste-result");
+    const previousScore = localStorage.getItem("ecoQuizScore");
 
-
-if (wasteQuiz) {
-
-    wasteQuiz.addEventListener("submit", function (event) {
-
-        event.preventDefault();
-
-        const selectedAnswer = document.querySelector(
-            'input[name="waste-answer"]:checked'
-        );
-
-
-        if (!selectedAnswer) {
-
-            wasteResult.textContent = "Please select an answer.";
-
-        } else if (selectedAnswer.value === "B") {
-
-            wasteResult.textContent = "Correct! Fruit peels are organic waste and can be composted.";
-
-        } else {
-
-            wasteResult.textContent = "That is not correct. Try again.";
-
-        }
-
-    });
-
-}
-
-
-// Sustainable living pledge form
-
-const pledgeForm = document.querySelector("#pledge-form");
-
-const pledgeResult = document.querySelector("#pledge-result");
-
-
-if (pledgeForm) {
-
-    const savedPledge = localStorage.getItem("ecoPledge");
-
-
-    if (savedPledge) {
-
-        pledgeResult.textContent = `Your saved pledge: ${savedPledge}`;
-
-    }
-
-
-    pledgeForm.addEventListener("submit", function (event) {
-
-        event.preventDefault();
-
-        const name = document.querySelector("#pledge-name").value.trim();
-
-        const choice = document.querySelector("#pledge-choice").value;
-
-
-        if (choice === "") {
-
-            pledgeResult.textContent = "Please choose an environmental action.";
-
-        } else {
-
-            localStorage.setItem("ecoPledge", choice);
-
-
-            if (name !== "") {
-
-                pledgeResult.textContent = `Thank you, ${name}! Your pledge to ${choice.toLowerCase()} has been saved.`;
-
-            } else {
-
-                pledgeResult.textContent = `Your pledge to ${choice.toLowerCase()} has been saved.`;
-
-            }
-
-
-            pledgeForm.reset();
-
-        }
-
-    });
+    quizResult.textContent =
+        `Your previous quiz score was ${previousScore}/3. You can try again!`;
 
 }
